@@ -1,0 +1,15 @@
+{
+  "name": "pdf-shelf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reading shelf</title>
+<meta name="description" content="Search and read PDF documents online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/">Reading shelf</a>
+    <label class="search"><span class="sr">Search all PDFs</span>
+      <input id="q" type="search" placeholder="Search titles and text inside every PDF" autocomplete="off">
+    </label>
+  </div>
+</header>
+<main class="wrap" id="main"><div class="empty"><p>Loading…</p></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
