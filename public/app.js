@@ -125,6 +125,7 @@
     main.appendChild(h('div', { class: 'readhead' },
       h('a', { class: 'btn', href: '#/', text: '← All PDFs' }),
       h('h1', { text: d.title }),
+      h('button', { class: 'btn', type: 'button', onclick: function (e) { shareDoc(d, e.currentTarget); }, text: 'Share' }),
       h('a', { class: 'btn', href: d.file, target: '_blank', rel: 'noopener', text: 'Open original' })));
     var ts = terms(qIn.value.trim());
     var wrap = h('div', { class: 'pages' });
@@ -161,6 +162,22 @@
     }
     var target = Math.min(Math.max(1, startPage || 1), pdf.numPages);
     if (target > 1) setTimeout(function () { goPage(wrap, target); }, 50); else window.scrollTo(0, 0);
+  }
+  function shareDoc(d, btn) {
+    var url = location.origin + location.pathname + '#/read/' + d.id + '/1';
+    if (navigator.share) {
+      navigator.share({ title: d.title, url: url }).catch(function () {});
+      return;
+    }
+    var done = function (msg) {
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = 'Share'; }, 2500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done(url); });
+    } else {
+      done(url);
+    }
   }
   function goPage(wrap, n) { var el = wrap.querySelector('[data-p="' + n + '"]'); if (el) el.scrollIntoView({ block: 'start' }); }
   async function drawPage(pdf, el, my) {
