@@ -26,7 +26,15 @@ function walk(dir, rel) {
   return found;
 }
 
-const files = walk(SRC, []).sort((a, b) =>
+// Sources: the ./pdfs folder, plus any other folder placed inside ./public (for example public/PYQ).
+const sources = [{ dir: SRC, rel: [] }];
+for (const e of fs.readdirSync(OUT, { withFileTypes: true })) {
+  if (e.isDirectory() && e.name !== 'pdfs' && !e.name.startsWith('.')) {
+    sources.push({ dir: path.join(OUT, e.name), rel: [e.name] });
+  }
+}
+
+const files = sources.flatMap((s) => walk(s.dir, s.rel)).sort((a, b) =>
   (a.folders.join('/') + '/' + a.name).localeCompare(b.folders.join('/') + '/' + b.name, undefined, { numeric: true })
 );
 
