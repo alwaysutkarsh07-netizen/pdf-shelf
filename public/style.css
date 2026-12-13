@@ -57,3 +57,10 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .pg .no{position:absolute;right:8px;bottom:6px;padding:1px 7px;border-radius:10px;background:rgba(19,32,43,.7);color:#fff;font-size:11px;font-variant-numeric:tabular-nums}
 .foot{border-top:1px solid var(--line);background:var(--surface);padding-block:20px;color:var(--muted);font-size:14px}
 .foot p{margin:0}
+.rowact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn:disabled{opacity:.6;cursor:default}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px;font-size:14px;color:var(--muted)}
+.crumbs a{text-decoration:none}
+.crumbs .cur{color:var(--ink);font-weight:600}
+.resulthead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.badge.folder::before{content:"";display:block;width:22px;height:16px;border:2px solid var(--accent);border-radius:3px}
