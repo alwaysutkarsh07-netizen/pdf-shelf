@@ -8,7 +8,8 @@ const pdfjs = require('pdfjs-dist/legacy/build/pdf.js');
 
 const SRC = 'pdfs';
 const OUT = 'public';
-const OUT_PDFS = path.join(OUT, 'pdfs');
+const GEN = 'library-files'; // generated copies; safe to delete on every build
+const OUT_PDFS = path.join(OUT, GEN);
 const MAX_PAGE_CHARS = 8000;
 
 fs.mkdirSync(SRC, { recursive: true });
@@ -26,12 +27,12 @@ function walk(dir, rel) {
   return found;
 }
 
-// Sources: the ./pdfs folder, plus any other folder placed inside ./public (for example public/PYQ).
+// Sources: ./pdfs, plus every folder inside ./public (for example public/pdfs/PYQ or public/PYQ).
+// A folder inside public named "pdfs" is treated as the top level, so its sub folders show up directly.
 const sources = [{ dir: SRC, rel: [] }];
 for (const e of fs.readdirSync(OUT, { withFileTypes: true })) {
-  if (e.isDirectory() && e.name !== 'pdfs' && !e.name.startsWith('.')) {
-    sources.push({ dir: path.join(OUT, e.name), rel: [e.name] });
-  }
+  if (!e.isDirectory() || e.name === GEN || e.name.startsWith('.')) continue;
+  sources.push({ dir: path.join(OUT, e.name), rel: e.name === 'pdfs' ? [] : [e.name] });
 }
 
 const files = sources.flatMap((s) => walk(s.dir, s.rel)).sort((a, b) =>
@@ -73,7 +74,7 @@ for (const f of files) {
       id: unique,
       title: f.name.replace(/\.pdf$/i, '').replace(/_+/g, ' ').trim(),
       path: f.folders.map((x) => x.replace(/_+/g, ' ').trim()),
-      file: `pdfs/${unique}.pdf`,
+      file: `${GEN}/${unique}.pdf`,
       size: buf.length,
       pages,
       noText: total < 20,
